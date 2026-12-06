@@ -61,12 +61,16 @@ BOARD_KERNEL_CMDLINE += lpm_levels.sleep_disabled=1 androidboot.configfs=true
 BOARD_KERNEL_CMDLINE += sched_enable_power_aware=1 androidboot.usbcontroller=a800000.dwc3
 BOARD_KERNEL_CMDLINE += service_locator.enable=1 loop.max_part=7
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
+BOARD_KERNEL_CMDLINE += androidboot.super_partition=system
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware/
+BOARD_KERNEL_CMDLINE += clk_ignore_unused pd_ignore_unused
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_RAMDISK_USE_LZ4 := true
-TARGET_KERNEL_CONFIG := vendor/sdm660-perf_defconfig vendor/nokia/nokia.config
-TARGET_KERNEL_SOURCE := kernel/nokia/sdm660
+TARGET_KERNEL_CONFIG := sdm660_defconfig
+TARGET_KERNEL_SOURCE := kernel/nokia/sdm630
 
 # Media
 TARGET_USES_ION := true
