@@ -54,10 +54,10 @@ on init
     chown system system /proc/dt_info
     chmod 0644 /proc/dt_info
 
-    # Set up schedtune
-    write /dev/stune/foreground/schedtune.prefer_idle 1
-    write /dev/stune/top-app/schedtune.boost 5
-    write /dev/stune/top-app/schedtune.prefer_idle 1
+    # Set up uclamp
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/top-app/cpu.uclamp.min 5
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
 
     # Setup permission for Power HAL
     chown system system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
