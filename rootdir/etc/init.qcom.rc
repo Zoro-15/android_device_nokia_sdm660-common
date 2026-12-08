@@ -30,7 +30,7 @@ import /vendor/etc/init/hw/init.${ro.boot.device}.target.rc
 
 on early-init
     # Load vendor kernel modules (ipa2-lite, rmnet, ath10k_snoc, qcom-sensors-ssc, techpack/audio, etc.)
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -d /vendor/lib/modules --all=/vendor/lib/modules/modules.load
 
     # Change ownership of hw_recovery related nodes
     chown system graphics /sys/kernel/debug/dri/0/debug/dump
@@ -408,9 +408,6 @@ on post-fs-data
     mkdir /data/tombstones/lpass 0771 system system
     mkdir /data/tombstones/wcnss 0771 system system
     mkdir /data/tombstones/dsps 0771 system system
-
-    # Start sensors.qti before class hal so sensors.ssc.so sees registered sensors on boot
-    start vendor.sensors.qti
 
     setprop vold.post_fs_data_done 1
 

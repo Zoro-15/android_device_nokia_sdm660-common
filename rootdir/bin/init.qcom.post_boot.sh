@@ -479,11 +479,11 @@ function sdm660_sched_schedutil_dcvs() {
 target=`getprop ro.board.platform`
 
 KernelVersionStr=`cat /proc/sys/kernel/osrelease`
-KernelVersionS=${KernelVersionStr:2:2}
-KernelVersionA=${KernelVersionStr:0:1}
-KernelVersionB=${KernelVersionS%.*}
+KernelVersionA=${KernelVersionStr%%.*}
+KernelVersionRest=${KernelVersionStr#*.}
+KernelVersionB=${KernelVersionRest%%.*}
 
-if [ "$KernelVersionA" -ge 6 ] && [ "$target" == "sdm660" ]; then
+if [ "$KernelVersionA" -ge 6 ] && [ "$target" = "sdm660" ]; then
     echo f > /proc/irq/default_smp_affinity 2>/dev/null
 
     if [ -f /sys/devices/soc0/soc_id ]; then
