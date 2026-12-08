@@ -483,6 +483,44 @@ KernelVersionS=${KernelVersionStr:2:2}
 KernelVersionA=${KernelVersionStr:0:1}
 KernelVersionB=${KernelVersionS%.*}
 
+if [ "$KernelVersionA" -ge 6 ] && [ "$target" == "sdm660" ]; then
+    echo f > /proc/irq/default_smp_affinity 2>/dev/null
+
+    if [ -f /sys/devices/soc0/soc_id ]; then
+        soc_id=`cat /sys/devices/soc0/soc_id`
+    elif [ -f /sys/devices/system/soc/soc0/id ]; then
+        soc_id=`cat /sys/devices/system/soc/soc0/id`
+    fi
+
+    for policy in /sys/devices/system/cpu/cpufreq/policy*; do
+        [ -d "$policy" ] || continue
+        echo "schedutil" > "$policy/scaling_governor" 2>/dev/null
+        if [ -f "$policy/schedutil/rate_limit_us" ]; then
+            echo 500 > "$policy/schedutil/rate_limit_us" 2>/dev/null
+        else
+            echo 0 > "$policy/schedutil/up_rate_limit_us" 2>/dev/null
+            echo 0 > "$policy/schedutil/down_rate_limit_us" 2>/dev/null
+        fi
+    done
+
+    case "$soc_id" in
+        "318" | "327" | "385" )
+            # SDM630 inverted topology: policy0 = Big (2.2GHz), policy4 = Little (1.84GHz)
+            echo 787200 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 2>/dev/null
+            echo 614400 > /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq 2>/dev/null
+            ;;
+        "317" | "324" | "325" | "326" | "345" | "346" )
+            echo 633600 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 2>/dev/null
+            echo 1113600 > /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq 2>/dev/null
+            start vendor.cdsprpcd
+            ;;
+    esac
+
+    echo 60 > /proc/sys/vm/swappiness 2>/dev/null
+    setprop vendor.post_boot.parsed 1
+    exit 0
+fi
+
 case "$target" in
     "sdm660")
 
