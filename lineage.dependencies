@@ -1,6 +1,7 @@
 [
   {
-    "repository": "android_kernel_nokia_sdm660",
-    "target_path": "kernel/nokia/sdm660"
+    "repository": "android_kernel_nokia_sdm630-mainline",
+    "target_path": "kernel/nokia/sdm630",
+    "branch": "lin24-6.18"
   }
 ]

@@ -63,10 +63,15 @@ BOARD_KERNEL_CMDLINE += service_locator.enable=1 loop.max_part=7
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
 BOARD_KERNEL_CMDLINE += androidboot.super_partition=system
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
-BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware/
+BOARD_KERNEL_CMDLINE += firmware_class.path=/lib/firmware,/vendor/firmware,/vendor/firmware_mnt/image
 BOARD_KERNEL_CMDLINE += clk_ignore_unused pd_ignore_unused
+BOARD_BOOT_HEADER_VERSION := 0
 BOARD_KERNEL_BASE := 0x00000000
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_RAMDISK_OFFSET := 0x01000000
+BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_KERNEL_PAGESIZE := 4096
+BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_RAMDISK_USE_LZ4 := true
 TARGET_KERNEL_CONFIG := sdm660_defconfig
