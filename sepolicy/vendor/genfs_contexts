@@ -30,5 +30,26 @@ genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-01/800f000.spmi:p
 # PM660 6.18 wakeup nodes
 genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:rtc@6000/wakeup     u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:pon@800/wakeup      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:pon@800/800f000.spmi:pmic@0:pon@800:pwrkey/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:pon@800/800f000.spmi:pmic@0:pon@800:resin/wakeup  u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:charger@1000/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:battery@4000/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-03/800f000.spmi:pmic@3:audio-codec@f000/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/14780000.ipa/wakeup                                                  u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4080000.remoteproc/wakeup                                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/15700000.remoteproc/wakeup                                           u:object_r:sysfs_wakeup:s0
+
+# PM660 / PM660L 6.18 power_supply, RTC, and LEDs
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:charger@1000/power_supply/battery u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:charger@1000/power_supply/dc      u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:charger@1000/power_supply/main    u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:charger@1000/power_supply/pc_port u:object_r:sysfs_usb_supply:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:charger@1000/power_supply/usb     u:object_r:sysfs_usb_supply:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:battery@4000/power_supply/bms     u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:rtc@6000/rtc                     u:object_r:sysfs_rtc:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-03/800f000.spmi:pmic@3:leds@d800/leds                    u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-03/800f000.spmi:pmic@3:led-controller@d300/leds          u:object_r:sysfs_leds:s0
+
+# KGSL 6.18 GPU sysfs (gpu@5000000)
+genfscon sysfs /devices/platform/soc/5000000.gpu/kgsl/kgsl-3d0                                            u:object_r:sysfs_kgsl:s0
+genfscon sysfs /devices/platform/soc/5000000.gpu/devfreq/5000000.gpu                                      u:object_r:sysfs_kgsl:s0
