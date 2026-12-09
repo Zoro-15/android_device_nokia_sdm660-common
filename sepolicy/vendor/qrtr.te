@@ -1,0 +1,2 @@
+# qrtr-ns binds QRTR_PORT_CTRL (< QRTR_MIN_EPH_SOCKET) which requires CAP_NET_ADMIN on 6.18
+allow qrtr self:capability net_admin;

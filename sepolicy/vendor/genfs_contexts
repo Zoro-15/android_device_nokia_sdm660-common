@@ -26,3 +26,9 @@ genfscon sysfs /devices/soc/800f000.qcom,spmi/spmi-0/spmi0-00/800f000.qcom,spmi:
 genfscon sysfs /devices/platform/soc/c1b7000.i2c/i2c-7/7-005a/leds/vibrator              u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-01/800f000.qcom,spmi:qcom,pm660@1:qcom,haptics@c000/leds/vibrator u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-01/800f000.spmi:pmic@1:vibrator@c000/leds/vibrator u:object_r:sysfs_leds:s0
+
+# PM660 6.18 wakeup nodes
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:rtc@6000/wakeup     u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:pon@800/wakeup      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:charger@1000/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/spmi0-00/800f000.spmi:pmic@0:battery@4000/wakeup u:object_r:sysfs_wakeup:s0

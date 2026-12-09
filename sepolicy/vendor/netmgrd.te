@@ -1,1 +1,2 @@
-allow netmgrd diag_device:chr_file {open read write };
+allow netmgrd diag_device:chr_file { open read write };
+allow netmgrd self:qipcrtr_socket create_socket_perms;

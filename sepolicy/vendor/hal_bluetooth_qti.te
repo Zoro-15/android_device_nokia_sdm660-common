@@ -1,0 +1,2 @@
+# WCN3990 / QTI BT HAL uses QRTR sockets (including ioctl) on 6.18
+allow hal_bluetooth_qti self:qipcrtr_socket create_socket_perms;
